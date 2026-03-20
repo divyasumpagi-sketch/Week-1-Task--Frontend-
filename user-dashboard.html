@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Dashboard — ElecPro</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="nav-brand"><i class="fa-solid fa-bolt"></i> ElecPro</div>
+  <div class="nav-right">
+    <button class="btn-icon" id="notifBtn"><i class="fa-regular fa-bell"></i><span class="badge-dot"></span></button>
+    <div class="nav-avatar" id="navAvatar">U</div>
+  </div>
+</nav>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-user">
+      <div class="s-avatar" id="sidebarAvatar">U</div>
+      <div>
+        <div class="s-name" id="sidebarName">Client</div>
+        <div class="s-role">Client</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="user-dashboard.html" class="nav-item active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="jobs.html" class="nav-item"><i class="fa-solid fa-briefcase"></i> View Jobs</a>
+      <a href="electricians.html" class="nav-item"><i class="fa-solid fa-hard-hat"></i> Electricians</a>
+      <a href="profile.html" class="nav-item"><i class="fa-solid fa-user"></i> My Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="nav-item logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="welcomeMsg">Welcome back!</h1>
+        <p class="page-subtitle">Here's an overview of your projects and our team.</p>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(30,111,217,.12);color:var(--blue-main)"><i class="fa-solid fa-hard-hat"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Available Electricians</span>
+          <span class="stat-value" id="statElec">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(245,166,35,.12);color:var(--warning)"><i class="fa-solid fa-briefcase"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Open Jobs</span>
+          <span class="stat-value" id="statOpen">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(0,179,125,.12);color:var(--success)"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Completed Jobs</span>
+          <span class="stat-value" id="statDone">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(74,154,245,.12);color:var(--blue-light)"><i class="fa-solid fa-spinner"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">In Progress</span>
+          <span class="stat-value" id="statProg">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELECTRICIAN TEAM GRID -->
+    <div class="section-header dash" style="margin-top:2rem">
+      <h2 class="section-title" style="margin-bottom:0">Our Electrician Team</h2>
+      <span class="section-badge" id="elecCount">0 specialists</span>
+    </div>
+
+    <div class="elec-grid" id="elecGrid">
+      <!-- populated by JS -->
+    </div>
+
+    <!-- RECENT JOBS TABLE -->
+    <div class="section-header dash" style="margin-top:2.5rem">
+      <h2 class="section-title">Recent Jobs</h2>
+      <a href="jobs.html" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Assigned To</th>
+            <th>Deadline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/app.js"></script>
+<script>
+  // Guard: only users allowed
+  requireRole('user');
+  initUserDashboard();
+</script>
+</body>
+</html>
